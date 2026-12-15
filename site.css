@@ -27,6 +27,8 @@
   --fern: #e0758f;
   --bloom: #b34d66;
   --radius: 20px;
+  /* The room at the sides of every page (River, 15 December 2026: "have more padding for everything so it looks better"). */
+  --gutter: clamp(1.5rem, 5vw, 3rem);
   color-scheme: light;
 }
 
@@ -48,7 +50,7 @@ a:hover { color: #7a5108; }
 :focus-visible { outline: 3px solid var(--crook); outline-offset: 3px; border-radius: 6px; }
 img { max-width: 100%; height: auto; }
 main { flex: 1; }
-.wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+.wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 var(--gutter); }
 .hidden-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* The sky: the Pine Forest as the game's menu paints it, behind the header and the top of the page. */
@@ -61,110 +63,126 @@ main { flex: 1; }
 .sky a { color: #fff; }
 
 /* Header and menu */
-header.site { padding: 1rem 0; }
-header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; }
+header.site { padding: 1.5rem 0; }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.12rem; letter-spacing: .01em; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
 .brand svg { width: 34px; height: 30px; flex: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
-nav.site { display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; }
-nav.site a { color: rgba(255, 255, 255, .88); text-decoration: none; font-weight: 700; padding: .25rem 0; border-bottom: 3px solid transparent; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+nav.site { display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; }
+nav.site a { color: rgba(255, 255, 255, .88); text-decoration: none; font-weight: 700; padding: .35rem 0; border-bottom: 3px solid transparent; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
 nav.site a:hover, nav.site a[aria-current="page"] { color: #fff; border-bottom-color: var(--honey); }
 
 /* The top of the home page and the game's page: the logo in the sky. */
-.hero { padding: 3.2rem 0 7.5rem; text-align: center; }
-.hero h1 { margin: 0 auto; max-width: 54rem; }
+.hero { padding: 4.2rem 0 9.5rem; text-align: center; }
+.hero h1 { margin: 0 auto; max-width: 50rem; }
 .hero h1 img { display: block; width: 100%; filter: drop-shadow(0 6px 14px rgba(20, 40, 90, .25)); }
-.lead { margin: 1rem auto 0; max-width: 46rem; font-size: clamp(1.2rem, 2.8vw, 1.55rem); font-weight: 700; line-height: 1.4; text-shadow: 0 1px 4px rgba(10, 30, 70, .55); }
+.lead { margin: 1.8rem auto 0; max-width: 46rem; font-size: clamp(1.2rem, 2.8vw, 1.55rem); font-weight: 700; line-height: 1.4; text-wrap: balance; text-shadow: 0 1px 4px rgba(10, 30, 70, .55); }
 /* Apple's own "Download on the App Store" badge under the logo (Apple's marketing guidelines: one badge to a page, the artwork is never changed, angled or
    animated, at least 40 px high, with clear space of a quarter of its height around it: no text or picture inside that margin). */
-.cta { margin: 1.7rem 0 0; }
+.cta { margin: 2.6rem 0 0; }
 a.badge { display: inline-block; line-height: 0; }
 a.badge img { display: block; height: 3.25rem; width: auto; }
-.cta-note { margin: .9rem 0 0; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(10, 30, 70, .55); }
 
 /* On a plain page (Support, Privacy) the sky is a strip under the header, with the tops of the hills. */
-.band { height: 3.4rem; }
+.band { height: 4.4rem; }
 
 /* Phones with the game's screens, standing on the edge of the sky. */
-.phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.8rem, 3vw, 2.2rem); margin-top: -6rem; padding: 0 1rem; position: relative; }
+.phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 3.5vw, 3rem); margin-top: -6rem; padding: 0 var(--gutter); position: relative; }
 .phone { margin: 0; width: min(15.5rem, 30vw); border-radius: 2.4rem; padding: .45rem; background: #15151a; box-shadow: 0 20px 44px rgba(30, 25, 15, .35), inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .phone img { display: block; width: 100%; border-radius: 2rem; }
 .phone.middle { width: min(17rem, 34vw); }
-.phones figcaption { margin-top: .6rem; text-align: center; font-size: .9rem; color: var(--muted); font-weight: 700; }
+.phones figcaption { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--muted); font-weight: 700; }
 
 /* Sections */
-section.block { padding-top: 3.4rem; padding-bottom: .4rem; }
-section.block h2 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; }
-section.block .intro { margin: 0 0 1.6rem; max-width: 46rem; color: var(--muted); }
+section.block { padding-top: 4.8rem; padding-bottom: .6rem; }
+section.block h2 { margin: 0 0 .8rem; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; }
+section.block .intro { margin: 0 0 2.2rem; max-width: 46rem; color: var(--muted); }
 .kicker { display: flex; gap: 6px; margin-bottom: .8rem; }
 .kicker svg { width: 22px; height: 25px; }
 
 /* The three steps of a game */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.1rem; }
-.step { padding: 1.3rem 1.3rem 1.4rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(60, 40, 20, .06); }
-.step svg { display: block; width: 100%; height: auto; aspect-ratio: 300 / 118; margin-bottom: .6rem; border-radius: 14px; background: linear-gradient(180deg, var(--sky), var(--sky-light)); }
-.step h3 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.step { padding: 1.7rem 1.7rem 1.8rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(60, 40, 20, .06); }
+.step svg { display: block; width: 100%; height: auto; aspect-ratio: 300 / 118; margin-bottom: .9rem; border-radius: 14px; background: linear-gradient(180deg, var(--sky), var(--sky-light)); }
+.step h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
 .step h3 b { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-right: .45rem; border-radius: 50%; background: var(--honey); color: #3a2600; font-size: .95rem; vertical-align: .1em; }
-.step p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.step p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 
 /* The worlds, each in its own scenery */
-.worlds { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.worlds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.3rem; margin: 0; padding: 0; list-style: none; }
 .worlds li { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 3 / 4; background: #3c5a78; box-shadow: 0 6px 16px rgba(40, 30, 15, .18); }
 .worlds img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.worlds span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .7rem .6rem; color: #fff; font-weight: 800; font-size: .98rem; line-height: 1.2; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .62)); }
+.worlds span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem .9rem .8rem; color: #fff; font-weight: 800; font-size: .98rem; line-height: 1.2; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .7)); }
 .worlds span small { display: block; font-size: .78rem; font-weight: 700; opacity: .85; }
 /* The home page shows World 1 and Worlds 14 to 20 (River, 28 Nov 2026: the six there before skipped World 19): four across, two rows */
 .worlds.eight { grid-template-columns: repeat(4, 1fr); }
+.worlds + p { margin-top: 2.2rem; }
 
 /* Feature cards, each with a little cluster of wooden tiles */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
-.card { padding: 1.2rem 1.3rem 1.3rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(60, 40, 20, .06); }
+section.block h2 + .cards { margin-top: 1.6rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; }
+.card { padding: 1.7rem 1.8rem 1.8rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(60, 40, 20, .06); }
 .card svg { width: 46px; height: 40px; }
-.card h3 { margin: .55rem 0 .3rem; font-size: 1.15rem; }
-.card p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.card h3 { margin: .8rem 0 .45rem; font-size: 1.15rem; }
+.card p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
 .card ul { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 
 /* A wide panel of dark board wood */
-.panel { margin-top: 3.4rem; padding: 2.4rem 0 2.6rem; color: #f6ecdc; background: var(--board) linear-gradient(180deg, var(--board-light), var(--board)); }
-.panel h2 { margin: 0 0 .6rem; font-size: clamp(1.5rem, 3.6vw, 1.9rem); }
-.panel p { margin: .5rem 0; max-width: 44rem; color: #e5d6bf; }
+.panel { margin-top: 4.8rem; padding: 3.4rem 0 3.6rem; color: #f6ecdc; background: var(--board) linear-gradient(180deg, var(--board-light), var(--board)); }
+.panel h2 { margin: 0 0 .8rem; font-size: clamp(1.5rem, 3.6vw, 1.9rem); }
+.panel p { margin: .7rem 0; max-width: 44rem; color: #e5d6bf; text-wrap: pretty; }
 .panel a { color: var(--honey); }
-.panel .studio { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; }
-.panel .studio svg { width: 82px; height: 72px; flex: none; }
+.panel .studio { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.4rem; }
+.panel .studio svg { width: 82px; height: 72px; flex: none; margin-left: -10px; }
 
 /* Buttons */
-.button { display: inline-block; margin-top: .6rem; padding: .7rem 1.35rem; border-radius: 999px; background: var(--honey); color: #3a2600; font-weight: 800; text-decoration: none; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); }
+.button { display: inline-block; margin-top: 1rem; padding: .8rem 1.6rem; border-radius: 999px; background: var(--honey); color: #3a2600; font-weight: 800; text-decoration: none; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); }
 .button:hover { background: #ebbd62; color: #3a2600; }
 .button ~ a { white-space: nowrap; }
 
 /* Plain reading pages: privacy and support */
-.prose { max-width: 46rem; padding-top: 2.2rem; padding-bottom: 2rem; }
-.prose h2 { margin: 2.2rem 0 .6rem; font-size: 1.3rem; }
+.prose { max-width: 50rem; padding-top: 3rem; padding-bottom: 3rem; }
+.prose h2 { margin: 2.8rem 0 .8rem; font-size: 1.3rem; }
 .prose p, .prose li { color: var(--muted); }
 .prose li { margin: .5rem 0; }
 .prose strong { color: var(--ink); }
 .prose .meta { color: var(--faint); }
 .prose h1 { margin: 0 0 .4rem; font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.15; }
-.facts { margin: 1.2rem 0 0; padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.facts { margin: 1.6rem 0 0; padding: 1.3rem 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .facts p { margin: .2rem 0; }
 
 /* Footer: the dark wood of the board */
-footer.site { margin-top: 3.4rem; padding: 1.8rem 0 2.4rem; background: var(--board); color: #cdbba1; font-size: .95rem; }
+footer.site { margin-top: 4.8rem; padding: 2.8rem 0 3.4rem; background: var(--board); color: #cdbba1; font-size: .95rem; }
 .panel + footer.site { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .08); }
-footer.site p { margin: .3rem 0; }
+footer.site p { margin: .45rem 0; text-wrap: pretty; }
 footer.site a { color: #f0dcb8; }
-footer.site p.legal { margin-top: .9rem; font-size: .78rem; opacity: .75; }
+footer.site p.legal { margin-top: 1.4rem; font-size: .78rem; opacity: .75; }
 
 @media (max-width: 900px) {
   .worlds { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* The three steps stand one above the other once three side by side get narrow (no card left alone on a second row). */
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr; }
+  .step svg { max-width: 26rem; }
+}
+
+/* Where the feature cards sit two across, a third card with no partner takes the whole row. */
+@media (min-width: 620px) and (max-width: 959px) {
+  .cards > .card:nth-child(3):last-child { grid-column: 1 / -1; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 17px; }
   header.site .wrap { justify-content: center; }
-  .hero { padding: 2rem 0 5.5rem; }
-  .phones { margin-top: -4.2rem; gap: .5rem; }
+  nav.site { gap: .2rem 1.2rem; }
+  .hero { padding: 3rem 0 7.5rem; }
+  .phones { margin-top: -4.4rem; gap: .6rem; }
+  section.block { padding-top: 3.8rem; }
+  .panel { margin-top: 3.8rem; }
+  footer.site { margin-top: 3.8rem; }
   .phone { border-radius: 1.5rem; padding: .28rem; }
   .phone img { border-radius: 1.25rem; }
   .phones figcaption { font-size: .78rem; }
-  .worlds, .worlds.eight { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+  .worlds, .worlds.eight { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 }
